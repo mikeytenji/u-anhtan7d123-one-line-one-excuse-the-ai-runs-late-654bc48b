@@ -9,7 +9,7 @@ function gateOk(text: string): boolean {
   if (text.trim().length === 0) return false;
   for (const ch of chars) {
     const n = ch.codePointAt(0) as number;
-    if ((n < 32 && n !== 10) || n === 127) return false;
+    if (n < 32 || n === 127) return false;
   }
   return true;
 }
